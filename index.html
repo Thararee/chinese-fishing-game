@@ -603,7 +603,8 @@ function renderTrack(){
 function raceWrong(f){
   sfx('bad');const r=f.el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,false);
   f.body.classList.add('wrong');hooked=null;pond.classList.add('shake');setTimeout(()=>pond.classList.remove('shake'),450);
-  fb(false,'❌ ยังไม่ใช่! รอแป๊บนึงแล้วลองใหม่');
+  const right=fishes.find(o=>o.word===cur);if(right){right.body.classList.add('hint');right.el.classList.add('hl')}
+  fb(false,`❌ ยังไม่ใช่! ตัวที่ถูกคือ <span class="zh">${cur.zh}</span> (${cur.py}) รอแป๊บนึงแล้วตกตัวที่พองอยู่`);
   const rid=race.id,q=idx;setTimeout(()=>{if(!race||race.id!==rid||idx!==q)return;f.body.classList.remove('wrong');$('#fb').className='';locked=false;paused=false},1500);
 }
 function raceFinish(){
