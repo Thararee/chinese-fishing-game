@@ -449,7 +449,7 @@ function pick(f){
 function resolve(f){
   const ok=f.word===cur,r=f.el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   if(ok){
-    score++;$('#lbl-score').textContent=`⭐ ${score}`;sfx('ok');burst(cx,cy,true);if(race){rp({q:idx+1});setTimeout(renderTrack,30)}
+    score++;$('#lbl-score').textContent=`⭐ ${score}`;sfx('ok');burst(cx,cy,true);if(race){rp({q:idx+1,sc:score});setTimeout(renderTrack,30)}
     fishes.forEach(o=>{if(o!==f)o.el.classList.add('dim')});
     const t=tipPos(),sp=$('#s-play').getBoundingClientRect(),pr=pond.getBoundingClientRect();let tx=t.x+sp.left-pr.left,ty=t.y+sp.top-pr.top+6;
     if(gtype==='listen'){const br=$('#blank').getBoundingClientRect();tx=br.left+br.width/2-pr.left;ty=br.top+br.height/2-pr.top-FH*f.s*.25}
@@ -457,13 +457,14 @@ function resolve(f){
     setTimeout(()=>{if(hooked===f)hooked=null},1000);
     fb(true,gtype==='listen'?`🎉 ถูกต้อง! ${cur.st}`:`🎉 ถูกต้อง! เก่งมาก<br><span class="zh">${cur.zh}</span> (${cur.py}) = ${cur.th}`);
     autoT=setTimeout(next,race?1300:2200);
-  }else if(race){raceWrong(f);return}else{
+  }else{
     missed.push(cur);sfx('bad');burst(cx,cy,false);
     f.body.classList.add('wrong');hooked=null;
     pond.classList.add('shake');setTimeout(()=>pond.classList.remove('shake'),450);
     const right=fishes.find(o=>o.word===cur);right.body.classList.add('hint');right.el.classList.add('hl');
     setTimeout(()=>fishes.forEach(o=>{if(o!==right)o.el.classList.add('dim')}),450);
     fb(false,gtype==='listen'?`🙂 ยังไม่ใช่ คำที่หายไปคือ <span class="zh">${cur.zh}</span> (${cur.py})<br>${cur.st}`:`🙂 ยังไม่ใช่ ไม่เป็นไรนะ<br>คำตอบคือ <span class="zh">${cur.zh}</span> (${cur.py}) = ${cur.th}`);
+    if(race){rp({q:idx+1,sc:score});setTimeout(renderTrack,30);autoT=setTimeout(next,2200)}
   }
   $('#pcard').classList.add('flipped');
   if(gtype==='listen'){const b=$('#blank'),w=cur;setTimeout(()=>{if(cur!==w)return;b.textContent=w.zh;b.classList.add(ok?'filled':'wrongfill','pop');setTimeout(()=>b.classList.remove('pop'),300);$('#sentpy').textContent=w.sp.replace('{}',w.py);speak(full(w))},ok?750:300)}
@@ -586,7 +587,7 @@ function startRace(st){
   gtype=st.gt==='pic'?'pic':'listen';mode=['fruit','food','mix'].includes(st.md)?st.md:'mix';
   const pool=mode==='mix'?W:W.filter(w=>w.cat===mode);
   queue=shuffle(pool,mulberry(race.seed)).slice(0,RACE_N);idx=0;score=0;missed=[];
-  rp({rid:race.id,q:0,fin:null});
+  rp({rid:race.id,q:0,sc:0,fin:null});
   $('#s-play').classList.toggle('listen',gtype==='listen');$('#s-play').classList.add('race');
   show('s-play');nextQ();locked=true;paused=true;renderTrack();
   const cd=$('#cd');let n=3;cd.textContent=n;cd.classList.add('on');sfx('click');
@@ -603,24 +604,23 @@ function renderTrack(){
 function raceWrong(f){
   sfx('bad');const r=f.el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,false);
   f.body.classList.add('wrong');hooked=null;pond.classList.add('shake');setTimeout(()=>pond.classList.remove('shake'),450);
-  const right=fishes.find(o=>o.word===cur);if(right){right.body.classList.add('hint');right.el.classList.add('hl')}
-  fb(false,`❌ ยังไม่ใช่! ตัวที่ถูกคือ <span class="zh">${cur.zh}</span> (${cur.py}) รอแป๊บนึงแล้วตกตัวที่พองอยู่`);
-  const rid=race.id,q=idx;setTimeout(()=>{if(!race||race.id!==rid||idx!==q)return;f.body.classList.remove('wrong');$('#fb').className='';locked=false;paused=false},1500);
+  fb(false,'❌ ยังไม่ใช่! ฟังอีกครั้งแล้วลองใหม่นะ');
+  const rid=race.id,q=idx;setTimeout(()=>{if(!race||race.id!==rid||idx!==q)return;f.body.classList.remove('wrong');$('#fb').className='';locked=false;paused=false;if(gtype==='listen')speak(full(cur))},1200);
 }
 function raceFinish(){
   race.done=true;running=false;const fin=Math.round(performance.now()-race.t0);
-  rp({q:RACE_N,fin});show('s-podium');renderPodium();sfx('win');
+  rp({q:RACE_N,sc:score,fin});show('s-podium');renderPodium();sfx('win');
 }
 function renderPodium(){
   if(!$('#s-podium').classList.contains('active'))return;
   const all=players(),ps=racePlayers().slice().sort((a,b)=>{const fa=+a.presence.fin||0,fb_=+b.presence.fin||0;
-    if(fa&&fb_)return fa-fb_;if(fa)return-1;if(fb_)return 1;return(+b.presence.q||0)-(+a.presence.q||0)});
+    if(fa&&fb_)return((+b.presence.sc||0)-(+a.presence.sc||0))||(fa-fb_);if(fa)return-1;if(fb_)return 1;return(+b.presence.q||0)-(+a.presence.q||0)});
   const list=$('#pod-list');list.innerHTML='';const medals=['🥇','🥈','🥉'];
   ps.forEach((p,i)=>{const done=+p.presence.fin>0,d=document.createElement('div');d.className='pl';
     const rk=document.createElement('span');rk.className='rk';rk.textContent=done?(medals[i]||String(i+1)):'🎣';
     const dot=document.createElement('span');dot.className='dot';dot.style.background=PCOL[all.findIndex(x=>x.peer===p.peer)]||'#888';dot.textContent=nameOf(p).slice(0,1);
     const n=document.createElement('span');n.textContent=nameOf(p)+(p.sameTab?' (คุณ)':'');
-    const t=document.createElement('span');t.className='tag';t.textContent=done?`${(p.presence.fin/1000).toFixed(1)} วิ`:`กำลังตก ${Math.min(RACE_N,+p.presence.q||0)}/${RACE_N}`;
+    const t=document.createElement('span');t.className='tag';t.textContent=done?`ถูก ${Math.min(RACE_N,+p.presence.sc||0)}/${RACE_N} · ${(p.presence.fin/1000).toFixed(1)} วิ`:`กำลังตก ${Math.min(RACE_N,+p.presence.q||0)}/${RACE_N}`;
     d.append(rk,dot,n,t);list.appendChild(d)});
   const w=ps[0]&&+ps[0].presence.fin>0?ps[0]:null;
   $('#pod-title').textContent=w?(w.sameTab?'🎉 คุณชนะ!':`${nameOf(w)} ชนะ!`):'กำลังรอเพื่อน...';
