@@ -61,8 +61,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
   <button class="type" data-t="pic">🖼️ ดูรูป ตกคำ</button>
 </div>
 <div class="modes" id="modes">
-  <button class="mode" data-m="fruit">🌏 เอเชีย (8)</button>
-  <button class="mode" data-m="food">🌍 ทั่วโลก (8)</button>
+  <button class="mode" data-m="fruit">🌏 เอเชีย (4)</button>
+  <button class="mode" data-m="food">🌍 ทั่วโลก (4)</button>
   <button class="mode on" data-m="mix">🌊 รวม (16 ข้อ)</button>
 </div>
 <button class="btn big" id="btn-start">▶ เริ่มเล่น</button>
@@ -326,24 +326,16 @@ ca:`<rect width="90" height="60" fill="#fff"/><rect width="22.5" height="60" fil
 br:`<rect width="90" height="60" fill="#009b3a"/><path d="M45 6L84 30L45 54L6 30Z" fill="#fedf00"/><circle cx="45" cy="30" r="12.5" fill="#002776"/><path d="M33 27Q45 23 57 33" stroke="#fff" stroke-width="2.2" fill="none"/>`
 };return `<svg class="flag" viewBox="0 0 90 60"><rect width="90" height="60" fill="#fff"/>${F[k]}<rect x=".5" y=".5" width="89" height="59" fill="none" stroke="rgba(0,0,0,.18)"/></svg>`}
 
-/* ---------- คำศัพท์: ประเทศในเอเชีย 8 + ประเทศทั่วโลก 8 ---------- */
+/* ---------- คำศัพท์: ประเทศในเอเชีย 4 + ประเทศทั่วโลก 4 ---------- */
 const W=[
 {cat:'fruit',zh:'泰国',s:'我是{}人。',sp:'wǒ shì {} rén.',st:'ฉันเป็นคนไทย',py:'tài guó',th:'ประเทศไทย',svg:flagSVG('th')},
 {cat:'fruit',zh:'中国',s:'我想去{}。',sp:'wǒ xiǎng qù {}.',st:'ฉันอยากไปประเทศจีน',py:'zhōng guó',th:'ประเทศจีน',svg:flagSVG('cn')},
 {cat:'fruit',zh:'日本',s:'他是{}人。',sp:'tā shì {} rén.',st:'เขาเป็นคนญี่ปุ่น',py:'rì běn',th:'ญี่ปุ่น',svg:flagSVG('jp')},
 {cat:'fruit',zh:'韩国',s:'她喜欢{}。',sp:'tā xǐhuan {}.',st:'เธอชอบเกาหลี',py:'hán guó',th:'เกาหลีใต้',svg:flagSVG('kr')},
-{cat:'fruit',zh:'越南',s:'我的朋友在{}。',sp:'wǒ de péngyou zài {}.',st:'เพื่อนของฉันอยู่ที่เวียดนาม',py:'yuè nán',th:'เวียดนาม',svg:flagSVG('vn')},
-{cat:'fruit',zh:'老挝',s:'{}在泰国旁边。',sp:'{} zài tàiguó pángbiān.',st:'ลาวอยู่ข้างประเทศไทย',py:'lǎo wō',th:'ลาว',svg:flagSVG('la')},
-{cat:'fruit',zh:'印度',s:'爸爸去过{}。',sp:'bàba qùguo {}.',st:'พ่อเคยไปอินเดีย',py:'yìn dù',th:'อินเดีย',svg:flagSVG('in')},
-{cat:'fruit',zh:'新加坡',s:'{}很干净。',sp:'{} hěn gānjìng.',st:'สิงคโปร์สะอาดมาก',py:'xīn jiā pō',th:'สิงคโปร์',svg:flagSVG('sg')},
 {cat:'food',zh:'美国',s:'他从{}来。',sp:'tā cóng {} lái.',st:'เขามาจากอเมริกา',py:'měi guó',th:'สหรัฐอเมริกา',svg:flagSVG('us')},
 {cat:'food',zh:'英国',s:'哥哥在{}学习。',sp:'gēge zài {} xuéxí.',st:'พี่ชายเรียนอยู่ที่อังกฤษ',py:'yīng guó',th:'อังกฤษ',svg:flagSVG('uk')},
 {cat:'food',zh:'法国',s:'我想去{}旅游。',sp:'wǒ xiǎng qù {} lǚyóu.',st:'ฉันอยากไปเที่ยวฝรั่งเศส',py:'fǎ guó',th:'ฝรั่งเศส',svg:flagSVG('fr')},
-{cat:'food',zh:'德国',s:'老师是{}人。',sp:'lǎoshī shì {} rén.',st:'คุณครูเป็นคนเยอรมัน',py:'dé guó',th:'เยอรมนี',svg:flagSVG('de')},
-{cat:'food',zh:'意大利',s:'{}的比萨很好吃。',sp:'{} de bǐsà hěn hǎochī.',st:'พิซซ่าของอิตาลีอร่อยมาก',py:'yì dà lì',th:'อิตาลี',svg:flagSVG('it')},
-{cat:'food',zh:'俄罗斯',s:'{}的冬天很冷。',sp:'{} de dōngtiān hěn lěng.',st:'ฤดูหนาวของรัสเซียหนาวมาก',py:'é luó sī',th:'รัสเซีย',svg:flagSVG('ru')},
-{cat:'food',zh:'加拿大',s:'我的同学来自{}。',sp:'wǒ de tóngxué láizì {}.',st:'เพื่อนร่วมชั้นของฉันมาจากแคนาดา',py:'jiā ná dà',th:'แคนาดา',svg:flagSVG('ca')},
-{cat:'food',zh:'巴西',s:'{}人喜欢踢足球。',sp:'{} rén xǐhuan tī zúqiú.',st:'คนบราซิลชอบเตะฟุตบอล',py:'bā xī',th:'บราซิล',svg:flagSVG('br')}
+{cat:'food',zh:'德国',s:'老师是{}人。',sp:'lǎoshī shì {} rén.',st:'คุณครูเป็นคนเยอรมัน',py:'dé guó',th:'เยอรมนี',svg:flagSVG('de')}
 ];
 const pic=w=>`<div class="pic">${w.svg||`<span class="emo">${w.emoji}</span>`}</div>`;
 const $=s=>document.querySelector(s);
@@ -432,7 +424,7 @@ function nextQ(){
   }else $('#qtext').textContent='ตกปลาที่มีคำจีนของรูปนี้!';
   $('#fb').className='';
   const rr=race?mulberry(race.seed+idx*7919):Math.random;
-  const opts=shuffle([cur,...shuffle(W.filter(w=>w.cat===cur.cat&&w!==cur),rr).slice(0,5)],rr);
+  const opts=shuffle([cur,...shuffle(W.filter(w=>w.cat===cur.cat&&w!==cur),rr),...shuffle(W.filter(w=>w.cat!==cur.cat),rr)].slice(0,6),rr);
   const lanes=shuffle([0,1,2,3,4,5]),types=shuffle(TYPES);
   opts.forEach((w,i)=>{
     const el=document.createElement('div'),dir=Math.random()<.5?-1:1,ty=types[i];
@@ -591,7 +583,7 @@ function renderRoom(){
   ps.forEach((p,i)=>{const d=document.createElement('div');d.className='pl';const dot=document.createElement('span');dot.className='dot';dot.style.background=PCOL[i];dot.textContent=nameOf(p).slice(0,1);
     const n=document.createElement('span');n.textContent=nameOf(p);const t=document.createElement('span');t.className='tag';t.textContent=(i===0?'👑 เจ้าของห้อง ':'')+(p.sameTab?'(คุณ)':'');d.append(dot,n,t);list.appendChild(d)});
   const host=ps[0]&&ps[0].sameTab,gl=gtype==='listen'?'ประโยคเติมคำ':'ดูรูป ตกคำ',ml={fruit:'เอเชีย',food:'ทั่วโลก',mix:'รวม'}[mode];
-  $('#room-info').textContent=host?(ps.length<2?'รอเพื่อนเข้าห้องอย่างน้อย 1 คน':`${ps.length}/6 คน · ${gl} · ${ml} · ${mode==='mix'?16:8} ข้อ (เปลี่ยนโหมดได้ที่หน้าแรก)`):`${ps.length}/6 คน · รอเจ้าของห้องกดเริ่ม...`;
+  $('#room-info').textContent=host?(ps.length<2?'รอเพื่อนเข้าห้องอย่างน้อย 1 คน':`${ps.length}/6 คน · ${gl} · ${ml} · ${mode==='mix'?8:4} ข้อ (เปลี่ยนโหมดได้ที่หน้าแรก)`):`${ps.length}/6 คน · รอเจ้าของห้องกดเริ่ม...`;
   const b=$('#btn-race-start');b.style.display=host?'':'none';b.disabled=ps.length<2;b.style.opacity=ps.length<2?.5:1;
 }
 $('#btn-race-start').onclick=()=>{const ps=players();if(ps.length<2||!ps[0].sameTab)return;unlockSpeech();sfx('click');
